@@ -1,0 +1,12 @@
+llc
+opt
+llvm-ar
+llvm-as
+llvm-dis
+llvm-link
+llvm-mc
+llvm-nm
+llvm-objcopy
+llvm-objdump
+llvm-readobj
+llvm-size

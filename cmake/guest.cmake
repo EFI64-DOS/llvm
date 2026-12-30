@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR x86_64)
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+set(CMAKE_C_COMPILER clang)
+set(CMAKE_CXX_COMPILER clang++)
+set(CMAKE_C_COMPILER_TARGET x86_64-w64-windows-gnu)
+set(CMAKE_CXX_COMPILER_TARGET x86_64-w64-windows-gnu)
+find_program(CMAKE_AR llvm-ar REQUIRED)
+find_program(CMAKE_RANLIB llvm-ranlib REQUIRED)
+set(flags "-I\"${CMAKE_CURRENT_LIST_DIR}/../include\" -U_WIN32 -U_WIN64 -U__MINGW32__ -U__MINGW64__ -D__EDOS__ -D__EFI64DOS__ -D_GNU_SOURCE -nostdlibinc -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mlong-double-64 -fno-asynchronous-unwind-tables -fno-unwind-tables -ffunction-sections -fdata-sections -femulated-tls")
+set(CMAKE_C_FLAGS_INIT "${flags} -isystem \"$ENV{EDOS_INCLUDE}\"")
+set(CMAKE_CXX_FLAGS_INIT "${flags} -nostdinc++ -fno-exceptions -fno-rtti -fno-use-cxa-atexit -fno-threadsafe-statics -isystem \"$ENV{EDOS_CXX}\" -isystem \"${CMAKE_CURRENT_LIST_DIR}/../upstream/libcxx/include\" -isystem \"$ENV{EDOS_INCLUDE}\"")

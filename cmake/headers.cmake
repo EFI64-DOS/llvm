@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+set(_LIBCPP_ABI_VERSION 1)
+set(_LIBCPP_ABI_NAMESPACE __1)
+set(_LIBCPP_ABI_NAMESPACE_LEN 3)
+set(_LIBCPP_HARDENING_MODE_DEFAULT 2)
+set(_LIBCPP_ASSERTION_SEMANTIC_DEFAULT 2)
+foreach(feature HAS_THREADS HAS_THREAD_API_PTHREAD HAS_LOCALIZATION HAS_RANDOM_DEVICE HAS_MUSL_LIBC HAS_MONOTONIC_CLOCK HAS_WIDE_CHARACTERS HAS_UNICODE DISABLE_VISIBILITY_ANNOTATIONS NO_VCRUNTIME)
+  set(_LIBCPP_${feature} 1)
+endforeach()
+set(libcxx "${CMAKE_CURRENT_LIST_DIR}/../upstream/libcxx")
+configure_file("${libcxx}/include/__config_site.in" "${OUT}/__config_site" @ONLY)
+configure_file("${libcxx}/vendor/llvm/default_assertion_handler.in" "${OUT}/__assertion_handler" COPYONLY)
+# Select libc++'s musl locale backend without advertising Linux syscalls.
+file(READ "${libcxx}/include/__locale_dir/locale_base_api.h" locale)
+string(REPLACE "defined(__linux__) || defined(__GLIBC__)" "defined(__EDOS__) || defined(__linux__) || defined(__GLIBC__)" locale "${locale}")
+file(MAKE_DIRECTORY "${OUT}/__locale_dir")
+file(CONFIGURE OUTPUT "${OUT}/__locale_dir/locale_base_api.h" CONTENT "${locale}" @ONLY)
