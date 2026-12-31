@@ -1,0 +1,2 @@
+config BUILD_LLVM
+    bool "LLVM guest tool build targets"
